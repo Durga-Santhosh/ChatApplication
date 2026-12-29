@@ -20,11 +20,11 @@ public class conversation {
 	private int id;
 	
 	@OneToOne
-	@JoinColumn(name="id")
+	@JoinColumn(name="user_id")
 	private int user1_id;
 	
 	@OneToOne
-	@JoinColumn(name="id")
+	@JoinColumn(name="user_id")
 	private int user2_id;
 	private String created_at;
 	public int getId() {
