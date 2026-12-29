@@ -19,21 +19,31 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class User {
-	
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private BigInteger id ;
+	private BigInteger user_id;
 	String name;
-	
+
 	@Column(unique = true)
 	String email;
-	
+	String password;
+
+	@Column(unique = true)
+	String userName;
+
+	String profile_image;
+
+	Boolean verified;
+
+	Date createdAt;
+
 	public BigInteger getId() {
-		return id;
+		return user_id;
 	}
 
 	public void setId(BigInteger id) {
-		this.id = id;
+		this.user_id = id;
 	}
 
 	public String getName() {
@@ -91,20 +101,5 @@ public class User {
 	public void setCreatedAt(Date createdAt) {
 		this.createdAt = createdAt;
 	}
-
-	String password;
-	
-	@Column(unique = true)
-	String userName;
-	
-	String profile_image;
-	
-	Boolean verified;
-	
-	Date createdAt;
-	
-	
-	
-	
 
 }
