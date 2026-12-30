@@ -1,57 +1,61 @@
+
 package com.entity;
 
-import java.math.BigInteger;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+
+
 
 @Entity
-@Table()
-@Getter
-@Setter
-@NoArgsConstructor
+@Table(name = "users")
 public class User {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private BigInteger user_id;
-	String name;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	@Column(unique = true)
-	String email;
-	String password;
+    @Column(nullable = false, unique = true, length = 150)
+    private String email;
 
-	@Column(unique = true)
-	String userName;
+    @Column(name = "google_id", unique = true)
+    private String googleId;
 
-	String profile_image;
+    @Column(name = "display_name", nullable = false)
+    private String displayName;
 
-	Boolean verified;
+    // Used for email/password authentication
+    @Column(name = "password_hash")
+    private String passwordHash;
 
-	Date createdAt;
+    @Column(name = "profile_image")
+    private String profileImage;
 
-	public BigInteger getId() {
-		return user_id;
+    @Column(nullable = false)
+    private Boolean verified = false;
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void onCreate() {
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
+    }
+
+	public Long getId() {
+		return id;
 	}
 
-	public void setId(BigInteger id) {
-		this.user_id = id;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
+	public void setId(Long id) {
+		this.id = id;
 	}
 
 	public String getEmail() {
@@ -62,28 +66,36 @@ public class User {
 		this.email = email;
 	}
 
-	public String getPassword() {
-		return password;
+	public String getGoogleId() {
+		return googleId;
 	}
 
-	public void setPassword(String password) {
-		this.password = password;
+	public void setGoogleId(String googleId) {
+		this.googleId = googleId;
 	}
 
-	public String getUserName() {
-		return userName;
+	public String getDisplayName() {
+		return displayName;
 	}
 
-	public void setUserName(String userName) {
-		this.userName = userName;
+	public void setDisplayName(String displayName) {
+		this.displayName = displayName;
 	}
 
-	public String getProfile_image() {
-		return profile_image;
+	public String getPasswordHash() {
+		return passwordHash;
 	}
 
-	public void setProfile_image(String profile_image) {
-		this.profile_image = profile_image;
+	public void setPasswordHash(String passwordHash) {
+		this.passwordHash = passwordHash;
+	}
+
+	public String getProfileImage() {
+		return profileImage;
+	}
+
+	public void setProfileImage(String profileImage) {
+		this.profileImage = profileImage;
 	}
 
 	public Boolean getVerified() {
@@ -94,12 +106,13 @@ public class User {
 		this.verified = verified;
 	}
 
-	public Date getCreatedAt() {
+	public LocalDateTime getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(Date createdAt) {
+	public void setCreatedAt(LocalDateTime createdAt) {
 		this.createdAt = createdAt;
 	}
-
+    
+    
 }

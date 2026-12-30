@@ -1,55 +1,79 @@
+
 package com.entity;
 
-import java.util.jar.Attributes.Name;
+import java.time.LocalDateTime;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
+
+
 @Entity
-@Table(name="conversation")
-public class conversation {
-   
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
-	
-	@OneToOne
-	@JoinColumn(name="user_id")
-	private int user1_id;
-	
-	@OneToOne
-	@JoinColumn(name="user_id")
-	private int user2_id;
-	private String created_at;
-	public int getId() {
+@Table(name = "conversations")
+
+public class Conversation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // First user in the conversation
+    @ManyToOne
+    @JoinColumn(name = "user1_id", nullable = false)
+    private User user1;
+
+    // Second user in the conversation
+    @ManyToOne
+    @JoinColumn(name = "user2_id", nullable = false)
+    private User user2;
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    public void onCreate() {
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
+    }
+
+	public Long getId() {
 		return id;
 	}
-	public void setId(int id) {
+
+	public void setId(Long id) {
 		this.id = id;
 	}
-	public int getUser1_id() {
-		return user1_id;
+
+	public User getUser1() {
+		return user1;
 	}
-	public void setUser1_id(int user1_id) {
-		this.user1_id = user1_id;
+
+	public void setUser1(User user1) {
+		this.user1 = user1;
 	}
-	public int getUser2_id() {
-		return user2_id;
+
+	public User getUser2() {
+		return user2;
 	}
-	public void setUser2_id(int user2_id) {
-		this.user2_id = user2_id;
+
+	public void setUser2(User user2) {
+		this.user2 = user2;
 	}
-	public String getCreated_at() {
-		return created_at;
+
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
 	}
-	public void setCreated_at(String created_at) {
-		this.created_at = created_at;
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
 	}
-	
+    
 }
