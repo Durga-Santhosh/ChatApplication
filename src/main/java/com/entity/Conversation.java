@@ -75,5 +75,7 @@ public class Conversation {
 	public void setCreatedAt(LocalDateTime createdAt) {
 		this.createdAt = createdAt;
 	}
+
+	
     
 }

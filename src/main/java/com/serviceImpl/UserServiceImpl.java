@@ -2,33 +2,52 @@ package com.serviceImpl;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import com.entity.User;
+import com.repo.UserRepository;
 import com.service.UserService;
 
+@Service
 public class UserServiceImpl implements UserService {
+
+	@Autowired
+	UserRepository userRepo;
 
 	@Override
 	public User saveUeser(User user) {
-		// TODO Auto-generated method stub
-		return null;
+		return userRepo.save(user);
 	}
 
 	@Override
 	public User getUserById(Long Id) {
-		// TODO Auto-generated method stub
-		return null;
+		return userRepo.findById(Id).get();
 	}
 
 	@Override
 	public User getUserByEmail(String email) {
-		// TODO Auto-generated method stub
-		return null;
+		return userRepo.findByEmail(email);
 	}
 
 	@Override
 	public List<User> getAllUsers() {
-		// TODO Auto-generated method stub
-		return null;
+		return userRepo.findAll();
+	}
+
+	@Override
+	public boolean emailExists(String email) {
+		return userRepo.existsByEmail(email);
+	}
+
+	@Override
+	public void deleteUser(Long id) {
+		userRepo.deleteById(id);
+	}
+
+	@Override
+	public User getUserByGoogleId(String googleId) {
+		return userRepo.findByGoogleId(googleId);
 	}
 
 }

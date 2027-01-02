@@ -12,6 +12,12 @@ public interface UserService  {
 	
 	User getUserByEmail(String email);
 	
+	User getUserByGoogleId(String googleId);
+	
+	boolean emailExists(String email);
+	
+	void deleteUser(Long id);
+	
 	List<User> getAllUsers();
 
 }
